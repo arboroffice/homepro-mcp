@@ -83,6 +83,7 @@ Crew and sales
 - crew_report_problem (token): reports a problem on a job to the office.
 - crew_mark_done (token): marks a job done. The customer is told.
 - crew_ask_time_off (token): asks the office for time off.
+- crew_decide_time_off: approves or declines a time off request, with a note the worker sees.
 - rep_deal_promises (token): sets the promises made to a customer on a deal, which the crew reads.
 - rep_build_options (token): builds Good, Better and Best options for a deal to show the customer.
 - rep_quote_deal (token): puts a quote on a deal. A discount over the limit sends the owner an alert.
@@ -111,6 +112,8 @@ Setup, helpers and newer tools
 - finish_second_visit: records what the inspector found on a second visit and tells the buyer side.
 - email_build_buyer: emails a builder's buyer their private link and what waits on them. Two a day at most.
 - send_client_report: emails a client the home report a partner made for them.
+- make_value_report: makes a home value report for a client. The agent can then share or email it.
+- record_build_payment: records a payment on a build. The buyer sees that payment on their page.
 - answer_my_helper: says yes or no to one thing a helper is waiting on. A yes may send a message, book or change something.
 - join_pro_waitlist: puts the person on a waitlist. HomePro emails them when a pro joins.
 
@@ -189,6 +192,10 @@ Roles are never granted through the connection. Your assistant can only use tool
 
 - invite_people and invite_teammate: see the send section. They give other people their own sign-in and role.
 - set_me_up: opens the person's HomePro account in the role they choose, or adds a second role.
+- make_my_helper: builds a helper or small tool that can later act for the person. That helper's own sends still wait for a yes.
+- partner_invite_link: returns the partner's invite link. Anyone who opens it can ask to join that partner account.
+- set_my_look: sets the person's color and hello words. For a business or rental company, their customers and renters see it too.
+- answer_home_brief, answer_history_ask and ask_home_brief_ok: see above. They change who can read a home brief or later work on a system.
 
 ### One tool that looks like a read
 
