@@ -18,11 +18,12 @@ An assistant only gets tools for roles your account really holds, and only for t
 
 ## How changes work, and what is not checked
 
-There are about 310 tools. About 185 only read. 125 can change something, and every one of those is listed by name below.
+The server lists up to 410 tools, counting every role. Most only read. The ones that send, share, publish, delete, pay or change access are listed by name below. Some tools only appear when a feature is switched on, so a person may see fewer.
 
 - 121 of the 125 do nothing on the first call and answer with plain words to read back to you. They run on a second call that carries confirmed: true.
 - The 54 that send something to another person or touch money also need a confirmation token. The first call returns it. It only works for the same account, the same tool and the exact same details, for 15 minutes. If the details change, it stops working.
 - Four tools save to your home record on the first call with no read-back step: add_asset, add_task, log_service and remember. The server tells the assistant to ask you first, but it does not enforce that.
+- Two more tools act on the first call, on the person's own AI helpers only: run_my_helper starts a helper now, and teach_my_helper saves new instructions for a helper or pauses it. A helper's own actions that reach a person or cost money still wait for a yes.
 - HomePro cannot see your conversation, so it cannot check that you said yes. The read-back and the token are built so an assistant has to show you the details before it can act. Whether it waits for your answer is up to the assistant and the app it runs in. Your AI app may also ask you to approve each tool call. HomePro does not control that.
 
 ## Tools that send, share, delete, pay or change access
@@ -86,6 +87,33 @@ Crew and sales
 - rep_build_options (token): builds Good, Better and Best options for a deal to show the customer.
 - rep_quote_deal (token): puts a quote on a deal. A discount over the limit sends the owner an alert.
 
+Setup, helpers and newer tools
+
+- send_links: emails many people their own HomePro link at once, such as renters, owners, a pro's customers or a partner's clients. For customers and clients, the person must say they agreed to hear from them.
+- invite_people: emails invites to a pro's team, a rental company's staff, a partner's coworkers, or the homes in an HOA. Each person gets their own sign-in and sees only what their role allows.
+- invite_teammate: emails a coworker an invite to a partner's team. Team leads only.
+- send_invoice_reminder: sends one customer a reminder about an open invoice, from the business.
+- send_draft_quote: sends the customer a quote that was drafted with draft_quote.
+- reply_to_request: replies to a new request with a price and picks up the job.
+- mark_on_my_way: texts the customer that the pro is on the way, with the minutes.
+- ask_for_review: asks one customer to review a finished job.
+- answer_local_price: when the homeowner says yes to a local business's price, emails that business the homeowner's name, address and contact details.
+- change_visit: moves, skips or stops a repeat visit. A move or a note is emailed to the pro when HomePro has the pro's email.
+- create_work_order: makes a work order for a property and can send it to a vendor right away. Over the owner's limit, the owner is asked first.
+- send_a_pro: sends an existing work order to its vendor, or to the owner first when it is over their limit.
+- ask_vendor_prices: emails up to three of the company's vendors a private link to price open repairs.
+- pick_vendor_price: picks one vendor's price. The job goes to that vendor, or to the owner first when over their limit.
+- send_owner_statement: emails every owner on file the link to their statement for a month.
+- send_setup_link: makes a free home setup link for a buyer and returns the link to send.
+- share_home_report: emails a client the home report the realtor made for them.
+- send_written_report: emails a finished inspection report to its client with a private link.
+- set_second_visit: picks the time for a second inspection visit and tells the buyer and seller sides.
+- finish_second_visit: records what the inspector found on a second visit and tells the buyer side.
+- email_build_buyer: emails a builder's buyer their private link and what waits on them. Two a day at most.
+- send_client_report: emails a client the home report a partner made for them.
+- answer_my_helper: says yes or no to one thing a helper is waiting on. A yes may send a message, book or change something.
+- join_pro_waitlist: puts the person on a waitlist. HomePro emails them when a pro joins.
+
 ### Publish, share or show to others
 
 - leave_review (token): posts a 1 to 5 star review, with an optional comment, on the pro's public page.
@@ -100,6 +128,11 @@ Crew and sales
 - update_hoa_violation: changes a violation, including notes the home can see.
 - set_repair_promise: sets the time a tenant repair will be handled by. The tenant sees it.
 
+- post_open_spot: posts an open day, a cancelled spot or a group price that homes nearby can see.
+- close_open_spot: takes down an open spot the pro posted.
+- set_my_look: sets the person's color and hello words. For a business or rental company, their customers and renters see it too.
+- update_build_step, add_build_change and add_build_bill: change a build timeline, add a change order, or add a progress bill. The buyer sees these on their page.
+
 ### Delete, remove, stop or cancel
 
 - dismiss_inbox_email: removes one forwarded email from the home's inbox and deletes its attached files. This cannot be undone.
@@ -112,6 +145,13 @@ Crew and sales
 - save_pro_note: replaces your private note about a pro. An empty note clears it.
 - assign_tech: gives a job to a team member or takes it off them.
 - rep_deal_promises (token): replaces the promise list on a deal. An empty list clears it.
+
+- delete_home: deletes one home and everything saved in it, for good. This cannot be undone. Owners only, and the person has to type the word DELETE.
+- merge_homes: moves everything from a duplicate home into the one to keep, then deletes the copy. This cannot be undone.
+- remove_equipment: takes one piece of equipment off the home's list. This cannot be undone. Past work and papers stay.
+- undo_change: undoes one change made from chat. Messages, bookings and quotes that reached a person cannot be undone.
+- undo_a_list: takes out everything one add_a_list saved. Rows that were used or changed since are kept.
+- close_repair: closes a work order as done or canceled.
 
 ### Money: pay, charge, invoice or spend
 
@@ -136,6 +176,8 @@ No tool takes a card number or charges a card inside the chat. Payments happen o
 
 No tool starts, changes or cancels a subscription or plan.
 
+- get_paid_setup: opens or finishes the person's own Stripe account so their payments go straight to them, and returns a link to Stripe's page where they type bank details. No bank or card number is entered in the chat.
+
 ### Change who can see or do something
 
 - invite_household_member (token): emails an invite to join the home as family (can add and change things) or viewer (can only look).
@@ -146,6 +188,9 @@ No tool starts, changes or cancels a subscription or plan.
 - edit_on_call, assign_tech, assign_vendor: change who is paged for emergencies, who works a job, or which vendor is on a work order.
 
 Roles are never granted through the connection. Your assistant can only use tools for roles your HomePro account already holds.
+
+- invite_people and invite_teammate: see the send section. They give other people their own sign-in and role.
+- set_me_up: opens the person's HomePro account in the role they choose, or adds a second role.
 
 ### One tool that looks like a read
 
