@@ -193,7 +193,7 @@ Roles are never granted through the connection. Your assistant can only use tool
 - invite_people and invite_teammate: see the send section. They give other people their own sign-in and role.
 - set_me_up: opens the person's HomePro account in the role they choose, or adds a second role.
 - make_my_helper: builds a helper or small tool that can later act for the person. That helper's own sends still wait for a yes.
-- partner_invite_link: returns the partner's invite link. Anyone who opens it can ask to join that partner account.
+- partner_invite_link: returns the partner's invite link. A client who opens it gets a free home record. It does not add anyone to the partner account.
 - set_my_look: sets the person's color and hello words. For a business or rental company, their customers and renters see it too.
 - answer_home_brief, answer_history_ask and ask_home_brief_ok: see above. They change who can read a home brief or later work on a system.
 
