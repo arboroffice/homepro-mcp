@@ -18,15 +18,15 @@ An assistant only gets tools for roles your account really holds, and only for t
 
 ## How changes work, and what is not checked
 
-The server lists up to 410 tools, counting every role. Most only read. The ones that send, share, publish, delete, pay or change access are listed by name below. Some tools only appear when a feature is switched on, so a person may see fewer.
+The server lists up to 410 tools, counting every role. Most only read. The ones that send, share, publish, delete or change access are listed by name below. Some tools only appear when a feature is switched on, so a person may see fewer.
 
 - 121 of the 125 do nothing on the first call and answer with plain words to read back to you. They run on a second call that carries confirmed: true.
-- The 54 that send something to another person or touch money also need a confirmation token. The first call returns it. It only works for the same account, the same tool and the exact same details, for 15 minutes. If the details change, it stops working.
+- The tools that send something to another person also need a confirmation token. The first call returns it. It only works for the same account, the same tool and the exact same details, for 15 minutes. If the details change, it stops working.
 - Four tools save to your home record on the first call with no read-back step: add_asset, add_task, log_service and remember. The server tells the assistant to ask you first, but it does not enforce that.
 - Two more tools act on the first call, on the person's own AI helpers only: run_my_helper starts a helper now, and teach_my_helper saves new instructions for a helper or pauses it. A helper's own actions that reach a person or cost money still wait for a yes.
 - HomePro cannot see your conversation, so it cannot check that you said yes. The read-back and the token are built so an assistant has to show you the details before it can act. Whether it waits for your answer is up to the assistant and the app it runs in. Your AI app may also ask you to approve each tool call. HomePro does not control that.
 
-## Tools that send, share, delete, pay or change access
+## Tools that send, share, delete or change access
 
 Every tool here can change something. Where a tool is shown with "token", it needs the confirmation token described above.
 
@@ -37,7 +37,7 @@ Homeowner and family
 - request_quote (token): sends a quote request for a job to the area's HomePro pro. The pro sees the job and the ZIP code, and not your name or address until you accept a price.
 - book_time (token): books an open time on a pro's calendar. The pro gets the home's address.
 - send_pro_followup (token): sends the pro a short follow-up in the job chat.
-- job_action (token): messages a pro on a job, approves or declines a price change, says the work is finished, or reports a problem. Marking work finished releases money HomePro is holding to the pro. It can also return a payment link.
+- job_action (token): messages a pro on a job, approves or declines a price change, or reports a problem. Saying the work is finished, and paying, stay in the HomePro app.
 - ask_hoa_approval (token): sends your HOA board a change request, such as a new fence.
 - reply_hoa_violation (token): sends your reply to an HOA violation notice, and can tell the board it is fixed.
 - cast_hoa_vote (token): casts your home's vote in an open HOA vote. One vote per home, and it cannot be changed.
@@ -83,6 +83,7 @@ Crew and sales
 - crew_report_problem (token): reports a problem on a job to the office.
 - crew_mark_done (token): marks a job done. The customer is told.
 - crew_ask_time_off (token): asks the office for time off.
+- crew_decide_time_off: approves or declines a time off request, with a note the worker sees.
 - rep_deal_promises (token): sets the promises made to a customer on a deal, which the crew reads.
 - rep_build_options (token): builds Good, Better and Best options for a deal to show the customer.
 - rep_quote_deal (token): puts a quote on a deal. A discount over the limit sends the owner an alert.
@@ -111,6 +112,8 @@ Setup, helpers and newer tools
 - finish_second_visit: records what the inspector found on a second visit and tells the buyer side.
 - email_build_buyer: emails a builder's buyer their private link and what waits on them. Two a day at most.
 - send_client_report: emails a client the home report a partner made for them.
+- make_value_report: makes a home value report for a client. The agent can then share or email it.
+- record_build_payment: records a payment on a build. The buyer sees that payment on their page.
 - answer_my_helper: says yes or no to one thing a helper is waiting on. A yes may send a message, book or change something.
 - join_pro_waitlist: puts the person on a waitlist. HomePro emails them when a pro joins.
 
@@ -158,10 +161,8 @@ Setup, helpers and newer tools
 No tool takes a card number or charges a card inside the chat. Payments happen on a HomePro page you open. These tools are still part of money flows:
 
 - accept_quote (token): says yes to one price. The pro is told. You pay in the app, and HomePro holds the money until the job is done.
-- job_action (token): can mark work finished, which releases held money to the pro, and can return a payment link.
-- get_hoa_pay_link (token) and get_rent_pay_link (token): return a link to a payment page. Nothing is paid until you open it.
-- get_pay_link (read only): returns the link to pay one bill from list_unpaid_bills.
-- rent_autopay (token): turns rent autopay off, changes the day it pulls, or returns a link where you save a card or bank to turn it on.
+- job_action (token): messages a pro, answers a price change, or reports a problem. Saying the work is finished, and paying, stay in the HomePro app.
+- Paying a bill, HOA dues or rent, and rent autopay, stay in the HomePro app. Those pay tools are not on the MCP list.
 - decide_repair (token): approves or declines a repair cost for an owner.
 - create_invoice (token): starts a draft invoice. Nothing goes to the customer until send_invoice.
 - send_invoice (token): see above.
@@ -191,6 +192,10 @@ Roles are never granted through the connection. Your assistant can only use tool
 
 - invite_people and invite_teammate: see the send section. They give other people their own sign-in and role.
 - set_me_up: opens the person's HomePro account in the role they choose, or adds a second role.
+- make_my_helper: builds a helper or small tool that can later act for the person. That helper's own sends still wait for a yes.
+- partner_invite_link: returns the partner's invite link. A client who opens it gets a free home record. It does not add anyone to the partner account.
+- set_my_look: sets the person's color and hello words. For a business or rental company, their customers and renters see it too.
+- answer_home_brief, answer_history_ask and ask_home_brief_ok: see above. They change who can read a home brief or later work on a system.
 
 ### One tool that looks like a read
 
